@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аркан Тартыш - 1-4 Класс</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Modak&display=swap');
+        
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: #f0f9ff;
+            color: #1f2937;
+        }
+
+        .title-font { font-family: 'Modak', cursive; }
+
+        .rope-track {
+            height: 70px;
+            background: #cbd5e1;
+            border-radius: 35px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border: 5px solid #f59e0b;
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .rope {
+            position: absolute;
+            height: 14px;
+            width: 300%;
+            left: -100%;
+            background: repeating-linear-gradient(45deg, #78350f, #78350f 15px, #d97706 15px, #d97706 30px);
+            transition: left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .flag {
+            position: absolute;
+            width: 12px;
+            height: 45px;
+            background: #ef4444;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            border-radius: 4px;
+            border: 2px solid white;
+        }
+
+        .option-btn {
+            transition: all 0.2s;
+            padding: 1rem;
+            border-radius: 1.25rem;
+            background: white;
+            border: 3px solid #e2e8f0;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 0 #cbd5e1;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .option-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+        .option-btn:hover { border-color: #3b82f6; background: #f8fafc; }
+
+        .hidden { display: none !important; }
+
+        .input-box {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.75rem;
+            border: 2px solid #e2e8f0;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- БАШКЫ МЕНЮ -->
+    <div id="menu-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-blue-50 overflow-y-auto">
+        <div class="max-w-5xl w-full bg-white rounded-[2.5rem] p-6 md:p-10 border-4 border-blue-200 shadow-2xl my-auto">
+            <h1 class="text-5xl md:text-6xl title-font text-center text-blue-600 mb-6 uppercase tracking-wider">АРКАН ТАРТЫШ</h1>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Бүркүт үчүн суроо түзүү -->
+                <div class="bg-blue-50 p-5 rounded-3xl border-2 border-blue-200">
+                    <h2 class="text-lg font-bold mb-3 text-blue-700"><i class="fas fa-edit"></i> Бүркүт командасына</h2>
+                    <input id="q-t1" type="text" placeholder="Суроо..." class="input-box focus:border-blue-400">
+                    <input id="c-t1" type="text" placeholder="Туура жооп" class="input-box border-green-200">
+                    <input id="w-t1" type="text" placeholder="Ката жооп" class="input-box border-red-100">
+                    <button onclick="addQ(1)" class="w-full bg-blue-600 text-white p-2.5 rounded-xl font-bold hover:bg-blue-700 transition">КОШУУ</button>
+                    <p id="cnt-t1" class="text-xs text-blue-500 mt-2 text-center font-bold">0 суроо бар</p>
+                </div>
+
+                <!-- Предмет тандоо (Ортосунда) -->
+                <div class="flex flex-col gap-3 justify-center">
+                    <h2 class="text-xl font-bold mb-2 text-gray-700 text-center">Сабакты тандаңыз:</h2>
+                    <button onclick="startGame('math')" class="p-4 bg-indigo-500 text-white rounded-2xl font-bold flex justify-between items-center shadow-md hover:bg-indigo-600 transition">
+                        <span>МАТЕМАТИКА</span> <i class="fas fa-calculator"></i>
+                    </button>
+                    <button onclick="startGame('lit')" class="p-4 bg-emerald-500 text-white rounded-2xl font-bold flex justify-between items-center shadow-md hover:bg-emerald-600 transition">
+                        <span>АДАБИЙ ОКУУ</span> <i class="fas fa-book-open"></i>
+                    </button>
+                    <button onclick="startGame('nature')" class="p-4 bg-amber-500 text-white rounded-2xl font-bold flex justify-between items-center shadow-md hover:bg-amber-600 transition">
+                        <span>МЕКЕН ТААНУУ</span> <i class="fas fa-leaf"></i>
+                    </button>
+                    <button onclick="startGame('kyrgyz')" class="p-4 bg-rose-500 text-white rounded-2xl font-bold flex justify-between items-center shadow-md hover:bg-rose-600 transition">
+                        <span>КЫРГЫЗ ТИЛИ</span> <i class="fas fa-pen-nib"></i>
+                    </button>
+                    <button id="btn-custom" onclick="startGame('custom')" class="p-4 bg-purple-600 text-white rounded-2xl font-bold flex justify-between items-center shadow-md opacity-40 cursor-not-allowed" disabled>
+                        <span>КОШУЛГАН СУРООЛОР</span> <i class="fas fa-star"></i>
+                    </button>
+                </div>
+
+                <!-- Шумкар үчүн суроо түзүү -->
+                <div class="bg-orange-50 p-5 rounded-3xl border-2 border-orange-200">
+                    <h2 class="text-lg font-bold mb-3 text-orange-700"><i class="fas fa-edit"></i> Шумкар командасына</h2>
+                    <input id="q-t2" type="text" placeholder="Суроо..." class="input-box focus:border-orange-400">
+                    <input id="c-t2" type="text" placeholder="Туура жооп" class="input-box border-green-200">
+                    <input id="w-t2" type="text" placeholder="Ката жооп" class="input-box border-red-100">
+                    <button onclick="addQ(2)" class="w-full bg-orange-600 text-white p-2.5 rounded-xl font-bold hover:bg-orange-700 transition">КОШУУ</button>
+                    <p id="cnt-t2" class="text-xs text-orange-500 mt-2 text-center font-bold">0 суроо бар</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОЮН ТАЛААСЫ -->
+    <div id="game-screen" class="hidden container mx-auto px-4 py-6">
+        <div class="flex justify-between items-center mb-6">
+            <button onclick="goToMenu()" class="bg-white px-5 py-2 rounded-2xl shadow-lg font-bold text-gray-700 hover:bg-gray-100 border-2">
+                <i class="fas fa-home mr-2"></i> МЕНЮ
+            </button>
+            <div class="flex gap-3">
+                <div class="bg-blue-600 text-white px-5 py-2 rounded-xl font-bold shadow-md">БҮРКҮТ: <span id="s1">0</span></div>
+                <div class="bg-orange-600 text-white px-5 py-2 rounded-xl font-bold shadow-md">ШУМКАР: <span id="s2">0</span></div>
+            </div>
+        </div>
+
+        <div class="rope-track mb-10">
+            <div id="rope" class="rope" style="left: -100%;"></div>
+            <div class="flag"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Бүркүт Тарап -->
+            <div class="p-6 rounded-[2rem] bg-blue-100 border-b-8 border-blue-400">
+                <h3 class="text-2xl font-black text-blue-700 mb-4">🦅 БҮРКҮТ</h3>
+                <div class="bg-white p-6 rounded-2xl mb-6 shadow-inner min-h-[100px] flex items-center justify-center">
+                    <p id="q1-txt" class="text-xl font-bold text-center">...</p>
+                </div>
+                <div id="q1-btns" class="grid grid-cols-1 gap-3"></div>
+            </div>
+
+            <!-- Шумкар Тарап -->
+            <div class="p-6 rounded-[2rem] bg-orange-100 border-b-8 border-orange-400">
+                <h3 class="text-2xl font-black text-orange-700 mb-4">🐺 ШУМКАР</h3>
+                <div class="bg-white p-6 rounded-2xl mb-6 shadow-inner min-h-[100px] flex items-center justify-center">
+                    <p id="q2-txt" class="text-xl font-bold text-center">...</p>
+                </div>
+                <div id="q2-btns" class="grid grid-cols-1 gap-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЖЕҢИШ -->
+    <div id="win-screen" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
+        <div id="win-box" class="p-12 rounded-[3rem] text-center max-w-lg w-full border-8 border-white">
+            <h1 id="win-team" class="text-6xl title-font mb-4 text-white">ЖЕҢДИ!</h1>
+            <p class="text-2xl text-white mb-10 font-bold">Сиздер бүгүн чемпион болдуңуздар! 🎉</p>
+            <button onclick="goToMenu()" class="bg-white text-gray-900 px-12 py-4 rounded-full font-black text-xl hover:scale-105 transition">МЕНЮ</button>
+        </div>
+    </div>
+
+    <script>
+        const subjects = {
+            math: [
+                { q: "5 + 2 = ?", c: "7", o: ["7", "6", "8"] },
+                { q: "10 - 5 = ?", c: "5", o: ["5", "4", "6"] },
+                { q: "4 + 4 = ?", c: "8", o: ["8", "7", "9"] },
+                { q: "2 x 2 = ?", c: "4", o: ["4", "3", "5"] }
+            ],
+            lit: [
+                { q: "Ким акылдуу?", c: "Кыз", o: ["Кыз", "Хан", "Аюу"] },
+                { q: "Түлкү кандай?", c: "Куу", o: ["Куу", "Түз", "Момун"] },
+                { q: "Билим ... - кен.", c: "ийне менен кудук казгандай", o: ["ийне менен кудук казгандай", "суу", "нан"] }
+            ],
+            nature: [
+                { q: "Кыргызстандын борбору?", c: "Бишкек", o: ["Бишкек", "Ош", "Жалал-Абад"] },
+                { q: "Жылдын биринчи айы?", c: "Январь", o: ["Январь", "Март", "Май"] }
+            ],
+            kyrgyz: [
+                { q: "Зат атоочтун суроосу?", c: "Ким? Эмне?", o: ["Ким? Эмне?", "Кандай?", "Качан?"] },
+                { q: "Канча жөндөмө бар?", c: "6", o: ["6", "7", "5"] }
+            ],
+            custom: { t1: [], t2: [] }
+        };
+
+        let poolT1 = [], poolT2 = [];
+        let score1 = 0, score2 = 0, rope = -100;
+        let idx1 = 0, idx2 = 0;
+
+        function addQ(team) {
+            const q = document.getElementById(`q-t${team}`).value;
+            const c = document.getElementById(`c-t${team}`).value;
+            const w = document.getElementById(`w-t${team}`).value;
+
+            if (q && c && w) {
+                subjects.custom[`t${team}`].push({ q, c, o: [c, w, "Башка"] });
+                document.getElementById(`cnt-t${team}`).textContent = `${subjects.custom[`t${team}`].length} суроо бар`;
+                
+                if (subjects.custom.t1.length > 0 && subjects.custom.t2.length > 0) {
+                    document.getElementById('btn-custom').disabled = false;
+                    document.getElementById('btn-custom').classList.remove('opacity-40', 'cursor-not-allowed');
+                }
+                
+                document.getElementById(`q-t${team}`).value = '';
+                document.getElementById(`c-t${team}`).value = '';
+                document.getElementById(`w-t${team}`).value = '';
+            }
+        }
+
+        function startGame(subj) {
+            if (subj === 'custom') {
+                poolT1 = [...subjects.custom.t1];
+                poolT2 = [...subjects.custom.t2];
+            } else {
+                poolT1 = [...subjects[subj]];
+                poolT2 = [...subjects[subj]];
+            }
+
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('win-screen').classList.add('hidden');
+
+            score1 = 0; score2 = 0; rope = -100; idx1 = 0; idx2 = 0;
+            shuffle(poolT1); shuffle(poolT2);
+            update();
+            render(1); render(2);
+        }
+
+        function render(team) {
+            const pool = (team === 1) ? poolT1 : poolT2;
+            const idx = (team === 1) ? idx1 : idx2;
+            
+            if (idx >= pool.length) {
+                if (team === 1) idx1 = 0; else idx2 = 0;
+            }
+
+            const data = pool[(team === 1) ? idx1 : idx2];
+            document.getElementById(`q${team}-txt`).textContent = data.q;
+            
+            const box = document.getElementById(`q${team}-btns`);
+            box.innerHTML = '';
+
+            const opts = [...data.o].sort(() => Math.random() - 0.5);
+            opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.onclick = () => check(team, opt === data.c, btn);
+                box.appendChild(btn);
+            });
+        }
+
+        function check(team, correct, btn) {
+            const all = btn.parentElement.querySelectorAll('button');
+            all.forEach(b => b.disabled = true);
+
+            if (correct) {
+                btn.classList.add('bg-green-500', 'text-white', 'border-green-600');
+                if (team === 1) { score1 += 10; rope -= 10; } else { score2 += 10; rope += 10; }
+            } else {
+                btn.classList.add('bg-red-500', 'text-white', 'border-red-600');
+                if (team === 1) rope += 5; else rope -= 5;
+            }
+
+            update();
+
+            setTimeout(() => {
+                if (rope < -155) { showWin('БҮРКҮТ'); return; }
+                if (rope > -45) { showWin('ШУМКАР'); return; }
+                if (team === 1) idx1++; else idx2++;
+                render(team);
+            }, 400);
+        }
+
+        function update() {
+            document.getElementById('s1').textContent = score1;
+            document.getElementById('s2').textContent = score2;
+            document.getElementById('rope').style.left = rope + '%';
+        }
+
+        function showWin(team) {
+            const scr = document.getElementById('win-screen');
+            const box = document.getElementById('win-box');
+            const txt = document.getElementById('win-team');
+            scr.classList.remove('hidden');
+            txt.textContent = team + " ЖЕҢДИ!";
+            box.className = "p-12 rounded-[3rem] text-center max-w-lg w-full border-8 border-white " + (team === 'БҮРКҮТ' ? 'bg-blue-600' : 'bg-orange-600');
+        }
+
+        function goToMenu() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('win-screen').classList.add('hidden');
+            document.getElementById('menu-screen').classList.remove('hidden');
+        }
+
+        function shuffle(a) { a.sort(() => Math.random() - 0.5); }
+    </script>
+</body>
+</html>
